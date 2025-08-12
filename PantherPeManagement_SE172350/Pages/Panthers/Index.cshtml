@@ -1,0 +1,33 @@
+﻿@page
+@model PantherPeManagement_SE172350.Pages.Panthers.IndexModel
+@{
+    ViewData["Title"] = "Danh sách game";
+}
+
+<h2>Panther list</h2>
+
+@if (Model.Panthers?.Count > 0)
+{
+    <table class="table">
+        <thead>
+            <tr><th>PantherProfileId</th><th>PantherName</th><th>Weight</th><th>Characteristics</th><th>Warning</th><th>ModifiedDate</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var g in Model.Panthers)
+            {
+                <tr>
+                    <td>@g.PantherProfileId</td>
+                    <td>@g.PantherName</td>
+                    <td>@g.Weight</td>
+                    <td>@g.Characteristics</td>
+                    <td>@g.Warning</td>
+                    <td>@g.ModifiedDate</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No panther.</p>
+}
